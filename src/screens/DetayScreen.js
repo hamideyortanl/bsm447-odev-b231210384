@@ -33,7 +33,7 @@ function getTrendText(trendScore) {
   return `→ ${delta} (Sabit)`;
 }
 
-export default function DetayScreen({ route }) {
+export default function DetayScreen({ route, navigation }) {
   const { player } = route.params;
   const [isSaved, setIsSaved] = useState(false);
 
@@ -41,6 +41,7 @@ export default function DetayScreen({ route }) {
   const flag = getFlagEmoji(player.country);
 
   useEffect(() => {
+    navigation.setOptions({ title: player.username });
     checkIfSaved();
   }, [player.player_id]);
 

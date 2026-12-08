@@ -83,6 +83,7 @@ export default function LiderlerScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      <Text style={styles.subtitle}>Chess.com · Günlük (Daily) Sıralaması</Text>
       <TextInput
         style={styles.search}
         placeholder="Oyuncu ara (kullanıcı adı veya isim)..."
@@ -224,5 +225,12 @@ const styles = StyleSheet.create({
     padding: 32,
     textAlign: 'center',
     color: '#94a3b8',
+  },
+  subtitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#475569',
+    marginHorizontal: 16,
+    marginBottom: 8,
   },
 });
