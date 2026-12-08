@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 
-import LiderlerScreen from './src/screens/LiderlerScreen.js';
+import LiderlerScreen from './src/screens/LiderlerScreen';
 import KaydedilenlerScreen from './src/screens/KaydedilenlerScreen';
 import DetayScreen from './src/screens/DetayScreen';
 
