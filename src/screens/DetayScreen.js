@@ -249,5 +249,9 @@ const styles = StyleSheet.create({
   removeButton: {
     backgroundColor: '#dc2626',
   },
- 
+  saveButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
 });
