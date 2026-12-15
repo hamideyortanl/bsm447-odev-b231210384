@@ -47,8 +47,6 @@ Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
 
 ## 3. Uygulama Ekran Görüntüleri
 
-Aşağıdaki üç görsel aynı satırda yan yana gösterilmiştir.
-
 <table>
   <tr>
     <td align="center" width="33%">
