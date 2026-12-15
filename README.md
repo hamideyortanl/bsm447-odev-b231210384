@@ -25,8 +25,6 @@ Bu proje, React Native ve Expo kullanılarak geliştirilmiş günlük satranç l
 - Arama büyük/küçük harfe duyarsızdır.
 - `✕` düğmesi arama alanını temizler.
 
-![Günlük Liderler Ekranı](./screenshots/liderler.png)
-
 ### 2.2. Oyuncu Detay Ekranı
 
 Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
@@ -38,8 +36,6 @@ Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
 - Chess.com profil bağlantısı (`Linking.openURL`)
 - Oyuncuyu kaydetme / kaydedilenlerden çıkarma işlemi
 
-![Oyuncu Detay Ekranı](./screenshots/detay.png)
-
 ### 2.3. Kaydedilenler Ekranı
 
 - Kaydedilen oyuncular listelenir.
@@ -49,16 +45,35 @@ Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
 - Uygulama kapatılıp yeniden açıldığında kayıtların korunması amaçlanır.
 - Kaydedilenlerden çıkarma işleminden önce onay penceresi gösterilir.
 
-![Kaydedilenler Ekranı](./screenshots/kaydedilenler.png)
+## 3. Uygulama Ekran Görüntüleri
 
-## 3. Uygulanan Ek Kural: Ek Kural 4 – Silerken Onay
+Aşağıdaki üç görsel aynı satırda yan yana gösterilmiştir.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Günlük Liderler</strong><br/>
+      <img src="./screenshots/liderler.png" width="100%" alt="Günlük Liderler ekranı"/>
+    </td>
+    <td align="center" width="33%">
+      <strong>Oyuncu Detay</strong><br/>
+      <img src="./screenshots/detay.png" width="100%" alt="Oyuncu Detay ekranı"/>
+    </td>
+    <td align="center" width="33%">
+      <strong>Kaydedilenler</strong><br/>
+      <img src="./screenshots/kaydedilenler.png" width="100%" alt="Kaydedilenler ekranı"/>
+    </td>
+  </tr>
+</table>
+
+## 4. Uygulanan Ek Kural: Ek Kural 4 – Silerken Onay
 
 Kaydedilen bir oyuncu silinmek istendiğinde `Alert.alert` ile **“Emin misiniz?”** onay penceresi gösterilir.
 
 - **Vazgeç:** Silme işlemi iptal edilir ve oyuncu kayıtlı kalır.
 - **Sil:** Oyuncu kaydedilenler listesinden çıkarılır.
 
-## 4. Kullanılan Teknolojiler
+## 5. Kullanılan Teknolojiler
 
 - React Native
 - Expo
@@ -70,17 +85,17 @@ Kaydedilen bir oyuncu silinmek istendiğinde `Alert.alert` ile **“Emin misiniz
 - Chess.com Public API
 - Expo EAS Build
 
-## 5. APK
+## 6. APK
 
 Android APK, Expo EAS Build kullanılarak oluşturulmuştur.
 
 [APK / EAS Build sayfasını aç](https://expo.dev/accounts/hamideyortanli/projects/bsm447-odev-b231210384/builds/c8c27d5e-5706-46a2-a93b-0fa7dbc25dcf)
 
-## 6. Tanıtım Videosu
+## 7. Tanıtım Videosu
 
 [Google Drive – Uygulama Tanıtım Videosu](https://drive.google.com/drive/folders/1WoqKxArCT0fUf1YlqYgpEJm16Jx65MNd)
 
-## 7. Kurulum ve Çalıştırma
+## 8. Kurulum ve Çalıştırma
 
 ### Gereksinimler
 
@@ -100,7 +115,7 @@ npm install
 npx expo start
 ```
 
-## 8. Kalıcı Veri Yönetimi
+## 9. Kalıcı Veri Yönetimi
 
 Uygulamada kaydedilen oyuncuların bilgileri `@react-native-async-storage/async-storage` kütüphanesi kullanılarak cihazın yerel depolama alanında saklanır.
 
