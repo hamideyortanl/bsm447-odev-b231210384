@@ -1,3 +1,4 @@
+
 import { useCallback, useState } from 'react';
 import {
   Alert,
@@ -25,7 +26,7 @@ export default function KaydedilenlerScreen({ navigation }) {
     setFavorites(list);
   };
 
-  // Ek Kural 4: Kaydedilenlerden çıkarırken "Emin misiniz?" sorulur; "Vazgeç"te kayıt kalır
+  // Ek Kural 4: Silmeden önce kullanıcıdan onay alınır.
   const confirmDelete = (player) => {
     Alert.alert(
       'Emin misiniz?',
@@ -39,6 +40,7 @@ export default function KaydedilenlerScreen({ navigation }) {
             const updated = favorites.filter(
               (item) => item.player_id !== player.player_id
             );
+
             setFavorites(updated);
             await saveFavorites(updated);
           },
@@ -48,34 +50,45 @@ export default function KaydedilenlerScreen({ navigation }) {
   };
 
   const renderItem = ({ item }) => (
-    <Pressable
-      style={styles.row}
-      onPress={() => navigation.navigate('Detay', { player: item })}
-    >
-      {item.avatar ? (
-        <Image source={{ uri: item.avatar }} style={styles.avatar} />
-      ) : (
-        <View style={styles.avatarPlaceholder}>
-          <Text style={styles.avatarLetter}>
-            {item.username ? item.username[0].toUpperCase() : '?'}
+    <View style={styles.row}>
+      {/* Oyuncu bilgileri: Basıldığında detay ekranı açılır */}
+      <Pressable
+        style={styles.playerInfo}
+        onPress={() =>
+          navigation.navigate('Detay', { player: item })
+        }
+      >
+        {item.avatar ? (
+          <Image
+            source={{ uri: item.avatar }}
+            style={styles.avatar}
+          />
+        ) : (
+          <View style={styles.avatarPlaceholder}>
+            <Text style={styles.avatarLetter}>
+              {item.username
+                ? item.username[0].toUpperCase()
+                : '?'}
+            </Text>
+          </View>
+        )}
+
+        <View style={styles.rowText}>
+          <Text style={styles.name}>{item.username}</Text>
+          <Text style={styles.detail}>
+            Sıra #{item.rank} · Puan: {item.score}
           </Text>
         </View>
-      )}
+      </Pressable>
 
-      <View style={styles.rowText}>
-        <Text style={styles.name}>{item.username}</Text>
-        <Text style={styles.detail}>
-          Sıra #{item.rank} · Puan: {item.score}
-        </Text>
-      </View>
-
+      {/* Çıkar butonu: Sadece silme onayını açar */}
       <Pressable
         style={styles.deleteBtn}
         onPress={() => confirmDelete(item)}
       >
         <Text style={styles.deleteBtnText}>Çıkar</Text>
       </Pressable>
-    </Pressable>
+    </View>
   );
 
   return (
@@ -84,9 +97,13 @@ export default function KaydedilenlerScreen({ navigation }) {
         data={favorites}
         renderItem={renderItem}
         keyExtractor={(item) => String(item.player_id)}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => (
+          <View style={styles.separator} />
+        )}
         ListEmptyComponent={
-          <Text style={styles.empty}>Henüz kaydedilmiş oyuncu yok.</Text>
+          <Text style={styles.empty}>
+            Henüz kaydedilmiş oyuncu yok.
+          </Text>
         }
       />
     </View>
@@ -105,6 +122,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     backgroundColor: '#fff',
+  },
+  playerInfo: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   avatar: {
     width: 44,
