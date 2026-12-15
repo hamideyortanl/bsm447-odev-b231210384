@@ -25,7 +25,7 @@ Bu proje, React Native ve Expo kullanılarak geliştirilmiş günlük satranç l
 - Arama büyük/küçük harfe duyarsızdır.
 - `✕` düğmesi arama alanını temizler.
 
-![Günlük Liderler Ekranı](screenshots/liderler.webp)
+![Günlük Liderler Ekranı](./screenshots/liderler.png)
 
 ### 2.2. Oyuncu Detay Ekranı
 
@@ -38,7 +38,7 @@ Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
 - Chess.com profil bağlantısı (`Linking.openURL`)
 - Oyuncuyu kaydetme / kaydedilenlerden çıkarma işlemi
 
-![Oyuncu Detay Ekranı](screenshots/detay.webp)
+![Oyuncu Detay Ekranı](./screenshots/detay.png)
 
 ### 2.3. Kaydedilenler Ekranı
 
@@ -49,7 +49,7 @@ Seçilen oyuncunun detay ekranında aşağıdaki bilgiler gösterilir:
 - Uygulama kapatılıp yeniden açıldığında kayıtların korunması amaçlanır.
 - Kaydedilenlerden çıkarma işleminden önce onay penceresi gösterilir.
 
-![Kaydedilenler Ekranı](screenshots/kaydedilenler.webp)
+![Kaydedilenler Ekranı](./screenshots/kaydedilenler.png)
 
 ## 3. Uygulanan Ek Kural: Ek Kural 4 – Silerken Onay
 
